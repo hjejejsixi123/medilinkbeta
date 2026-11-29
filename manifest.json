@@ -1,5 +1,5 @@
 {
-  "id": "/medilink-beta",
+  "id": "/medilinkbeta",
   "name": "Medilink Beta",
   "short_name": "Medilink",
   "description": "Ung dung cham soc va ket noi y te Medilink",
@@ -47,3 +47,4 @@
     }
   ]
 }
+
