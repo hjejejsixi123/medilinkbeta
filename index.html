@@ -1,12 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi"><head>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#087f70">
-
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MEDILINK | Y tế cộng đồng</title>
+<link rel="manifest" href="manifest.json">
 <style>
 :root{--p:#087f70;--pd:#075f56;--pl:#e8f5f2;--bg:#f4f7f8;--sf:#fff;--tx:#1d3034;--mu:#5f6f76;--bd:#e3eaeb;--ok:#269b69;--dg:#d94b4b;--wn:#fff4dc;--wt:#7a5200;--er:#ffebeb}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--p:#3dbfab;--pd:#2da593;--pl:#173a36;--bg:#10181a;--sf:#192326;--tx:#e6eef0;--mu:#9bb0b6;--bd:#2a393d;--wn:#3a2f12;--wt:#f0c869;--er:#3d1b1b;--dg:#ff8080}}
@@ -49,6 +46,10 @@ video{width:100%;max-width:420px;border-radius:12px;background:#000}
 .sos{border:3px solid var(--dg)}.sos h1{color:var(--dg);font-size:21px}
 .item{border-top:1px solid var(--bd);padding:12px 0}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
+.area-box{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.area-box .ab{grid-column:1/-1;margin-bottom:6px}.area-box .as{font-size:13px;color:var(--mu);margin-left:6px}
+@media(max-width:760px){.area-box{grid-template-columns:1fr}}
+.price{font-size:26px;font-weight:800;color:var(--p)}.price small{font-size:14px;font-weight:600;color:var(--mu)}
+ul.pl{margin:8px 0 0 18px;font-size:14px;color:var(--mu)}ul.pl li{margin-bottom:4px}
 </style></head><body>
 <header><div class="c hi"><div class="brand">MEDI<span>LINK</span></div><span id="sync">Đang kết nối…</span></div></header>
 <nav id="nav"><div class="c"><ul>
@@ -57,6 +58,7 @@ video{width:100%;max-width:420px;border-radius:12px;background:#000}
 <li><button class="nb" data-p="scan">Quét QR</button></li>
 <li><button class="nb" data-p="emerg">Cấp cứu</button></li>
 <li><button class="nb" data-p="vol">Tình nguyện viên</button></li>
+<li><button class="nb" data-p="shop">Cửa hàng</button></li>
 <li><button class="nb" data-p="admin">Quản trị</button></li>
 </ul></div></nav>
 <main class="c">
@@ -69,6 +71,7 @@ video{width:100%;max-width:420px;border-radius:12px;background:#000}
 <div class="f"><label>Số điện thoại khẩn cấp</label><input id="contact" type="tel" maxlength="20"></div>
 <div class="f"><label>Bệnh nền</label><textarea id="cond" rows="2" maxlength="300"></textarea></div>
 <div class="f"><label>Dị ứng</label><textarea id="aller" rows="2" maxlength="300"></textarea></div></div>
+<div id="area-p"></div>
 <label class="ck"><input type="checkbox" id="consent"> Tôi đồng ý cho người quét QR xem các thông tin trên.</label>
 <button class="btn pr" id="save">Lưu và đồng bộ</button></form><div class="nt hidden" id="pmsg"></div></div></section>
 
@@ -87,7 +90,7 @@ video{width:100%;max-width:420px;border-radius:12px;background:#000}
 <section class="pg" id="view"><div class="card sos"><h1>Thông tin y tế khẩn cấp</h1><p id="vstate">Đang tải…</p>
 <div id="vdata" class="hidden"><div class="row"><span>Họ và tên</span><strong id="v1"></strong></div><div class="row"><span>Nhóm máu</span><strong id="v2"></strong></div>
 <div class="row"><span>Tuổi</span><strong id="v3"></strong></div><div class="row"><span>Bệnh nền</span><strong id="v4"></strong></div>
-<div class="row"><span>Dị ứng</span><strong id="v5"></strong></div><div class="row"><span>Liên hệ khẩn cấp</span><strong id="v6"></strong></div><br>
+<div class="row"><span>Dị ứng</span><strong id="v5"></strong></div><div class="row"><span>Liên hệ khẩn cấp</span><strong id="v6"></strong></div><div class="row"><span>Khu vực</span><strong id="v7"></strong></div><br>
 <a class="btn dg" href="tel:115">Gọi cấp cứu 115</a><a class="btn pr hidden" id="vcall">Gọi người liên hệ</a></div>
 <div class="nt w">Quét QR chỉ để xem thông tin, không tự gửi báo động. Nếu nguy hiểm hãy gọi 115.</div></div>
 <button class="btn" id="vback">Về trang chính</button></section>
@@ -98,9 +101,11 @@ video{width:100%;max-width:420px;border-radius:12px;background:#000}
 <button data-l="YELLOW"><span class="tag YELLOW">VÀNG</span><p>Thương tích nặng</p></button>
 <button data-l="RED"><span class="tag RED">ĐỎ</span><p>Nguy hiểm tính mạng</p></button></div>
 <div class="f"><label>Mô tả tình trạng</label><textarea id="edesc" rows="2" maxlength="300"></textarea></div>
+<div id="area-e"></div>
 <div class="f"><label>Vị trí (địa chỉ hoặc mô tả)</label><input id="eplace" maxlength="150"></div>
 <button class="btn" id="eloc">Lấy vị trí hiện tại</button><button class="btn dg" id="esend">Gửi yêu cầu</button>
 <div class="nt w">Luôn gọi 115 trong tình huống nguy hiểm. Hệ thống chỉ báo cho tình nguyện viên đang mở trang này.</div><div class="nt hidden" id="emsg"></div></div>
+<div class="card"><h3>Lọc ca cấp cứu theo khu vực</h3><div id="area-fe"></div></div>
 <div id="elist"></div></section>
 
 <section class="pg" id="vol"><h1>Tình nguyện viên</h1><p class="sub">Đăng ký, bật tắt trạng thái và chia sẻ vị trí khi bạn cho phép.</p>
@@ -109,42 +114,119 @@ video{width:100%;max-width:420px;border-radius:12px;background:#000}
 <div class="f"><label>Chức danh</label><select id="vr"><option>Bác sĩ</option><option>Y tá</option><option>Điều dưỡng</option><option>Dược sĩ</option><option>Hộ lý</option><option>Tình nguyện viên sơ cứu</option></select></div>
 <div class="f"><label>Chuyên ngành (cách nhau bằng dấu phẩy)</label><input id="vs" maxlength="120" placeholder="cấp cứu, hồi sức"></div>
 <div class="f"><label>Trạng thái</label><select id="vst"><option value="ready">Sẵn sàng</option><option value="busy">Đang bận</option><option value="off">Không hoạt động</option></select></div>
+<div id="area-v"></div>
 <button class="btn pr">Lưu</button><button type="button" class="btn" id="vloc">Chia sẻ vị trí</button></form><div class="nt hidden" id="vmsg"></div></div>
-<div class="card"><h3>Đang có mặt trong hệ thống</h3><div class="f"><label>Bán kính tìm quanh bạn</label><select id="rad"><option value="200">200 m</option><option value="500">500 m</option><option value="1000">1 km</option><option value="0">Không giới hạn</option></select></div><div id="vlist"></div></div></div></section>
+<div class="card"><h3>Đang có mặt trong hệ thống</h3><div id="area-fv"></div><div class="f"><label>Bán kính tìm quanh bạn</label><select id="rad"><option value="200">200 m</option><option value="500">500 m</option><option value="1000">1 km</option><option value="0">Không giới hạn</option></select></div><div id="vlist"></div></div></div></section>
 
-<section class="pg" id="admin"><h1>Quản trị</h1><p class="sub">Chỉ chủ trang mới xác minh tình nguyện viên.</p><div class="card" id="alist"></div></section>
+<section class="pg" id="shop"><h1>Cửa hàng</h1><p class="sub">Gói thành viên và huy hiệu y tế QR để người xung quanh quét được thông tin cấp cứu của bạn.</p>
+<div class="two"><div class="card"><h3>Gói thành viên &amp; Huy hiệu y tế QR MEDILINK</h3>
+<div class="price">35.000đ <small>/ năm</small></div>
+<ul class="pl"><li>Đã bao gồm 01 huy hiệu QR in sẵn thông tin y tế của bạn.</li><li>QR chỉ chứa liên kết ngẫu nhiên, không chứa dữ liệu y tế.</li></ul>
+<div class="nt">Bảo hành: miễn phí cấp lại 01 huy hiệu mới hoàn toàn nếu bạn làm mất hoặc huy hiệu bị hư hỏng trong thời hạn sử dụng.</div>
+<div class="nt w">Nếu mất huy hiệu, bạn nên vào tab QR cá nhân bấm "Thu hồi và tạo QR mới" trước rồi mới yêu cầu cấp lại, để người nhặt được huy hiệu cũ không xem được hồ sơ. Ngược lại, nếu đổi QR sau khi đặt hàng thì huy hiệu in từ mã cũ sẽ ngừng hoạt động.</div></div>
+<div class="card"><h3>Đặt hàng</h3><form id="of">
+<div class="lv" id="ot" style="grid-template-columns:1fr 1fr"><button type="button" data-t="new" class="on"><strong>Đăng ký gói mới</strong><p>35.000đ/năm</p></button>
+<button type="button" data-t="reissue"><strong>Yêu cầu cấp lại huy hiệu</strong><p>Mất/hỏng, miễn phí bảo hành</p></button></div>
+<div class="f"><label>Họ và tên người nhận *</label><input id="oname" maxlength="80"></div>
+<div class="f"><label>Số điện thoại liên hệ *</label><input id="ophone" type="tel" maxlength="20" placeholder="0901234567"></div>
+<div class="f"><label>Số nhà, đường *</label><input id="ostreet" maxlength="120"></div>
+<div id="area-o"></div>
+<div class="two"><div class="f"><label>Số lượng *</label><input id="oqty" type="number" min="1" max="10" value="1"></div>
+<div class="f"><label>Thành tiền</label><div class="code" id="otot"></div></div></div>
+<div class="f"><label>Ghi chú thêm</label><textarea id="onote" rows="2" maxlength="300"></textarea></div>
+<div class="f"><label>Mã hồ sơ gắn kèm (dùng để in đúng mã QR của bạn)</label><div class="code" id="otok"></div></div>
+<button class="btn pr" id="osend">Gửi đơn hàng</button></form><div class="nt hidden" id="omsg"></div></div></div>
+<div class="card"><h3>Lịch sử đơn hàng của bạn</h3><div id="omy"></div></div></section>
+
+<section class="pg" id="admin"><h1>Quản trị</h1><p class="sub">Chỉ chủ trang mới xác minh tình nguyện viên.</p><div class="card" id="alist"></div>
+<div class="card"><h3>Đơn đặt hàng</h3><div class="f"><label>Lọc theo trạng thái</label><select id="ofil"><option value="">Tất cả</option><option value="pending">Chờ xác nhận</option><option value="confirmed">Đã xác nhận</option><option value="shipping">Đang giao</option><option value="done">Đã giao</option><option value="cancelled">Đã hủy</option></select></div><div id="olist"></div></div></section>
 </main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-let db,user,uid,isOwner=false,myToken=null,myVol=null,lastPos=null,lvl=null,vols=[];
+/* DÁN firebaseConfig của bạn vào đây (Firebase console > Project settings > Your apps) */
+const FIREBASE_CONFIG={apiKey:"AIzaSyCC0-GvfUux3b5xqVDuLvLFoEqLNJA7EgU",authDomain:"medilink-33ac8.firebaseapp.com",projectId:"medilink-33ac8",storageBucket:"medilink-33ac8.firebasestorage.app",messagingSenderId:"544397920278",appId:"1:544397920278:web:ee7c2fe035223ffab98d37"};
+let avSet=false,db,uid,isOwner=false,myToken=null,myVol=null,lastPos=null,lvl=null,vols=[];
 const TARGET={GREEN:[1,2],YELLOW:[1,5],RED:[1,999]},STAT={ready:"Sẵn sàng",busy:"Đang bận",off:"Không hoạt động"};
 const LNAME={GREEN:"XANH",YELLOW:"VÀNG",RED:"ĐỎ"},RSTAT={going:"Đang di chuyển",there:"Đã có mặt",accepted:"Đã nhận"};
 const E=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const note=(el,t,k)=>{el.textContent=t;el.className="nt"+(k?" "+k:"")};
 const tok=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
 const dist=(a,b)=>{const R=6371e3,r=x=>x*Math.PI/180,h=Math.sin(r(b.lat-a.lat)/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(r(b.lng-a.lng)/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
-const getPos=()=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lng:p.coords.longitude}),no,{timeout:10000}):no());
+const getPos=()=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy)}),no,{enableHighAccuracy:true,timeout:15000,maximumAge:30000}):no({code:0}));
+const gpsErr=e=>e&&e.code===1?"Bạn chưa cho phép truy cập vị trí. Hãy bật quyền vị trí cho trang này.":e&&e.code===2?"Không xác định được vị trí. Hãy bật GPS/định vị rồi thử lại.":e&&e.code===3?"Hết thời gian chờ GPS. Hãy thử lại ở nơi thoáng hơn.":"Trình duyệt không hỗ trợ định vị (cần mở trang bằng https).";
 
-function go(id){document.querySelectorAll(".pg").forEach(p=>p.classList.toggle("on",p.id===id));document.querySelectorAll(".nb").forEach(b=>b.classList.toggle("on",b.dataset.p===id));if(id!=="scan")Scan.stop();scrollTo(0,0)}
+/* ---- khu vực: Tỉnh/TP + Quận/Huyện/Phường/Xã, tự điền bằng GPS ---- */
+/* Từ 01/07/2025 cả nước còn 34 tỉnh/thành và không còn cấp quận/huyện; ô thứ hai liệt kê phường/xã (API v2) hoặc cho nhập tay. */
+const PROV34=["Hà Nội","Huế","Lai Châu","Điện Biên","Sơn La","Lạng Sơn","Quảng Ninh","Thanh Hóa","Nghệ An","Hà Tĩnh","Cao Bằng","Tuyên Quang","Lào Cai","Thái Nguyên","Phú Thọ","Bắc Ninh","Hưng Yên","Hải Phòng","Ninh Bình","Quảng Trị","Đà Nẵng","Quảng Ngãi","Gia Lai","Khánh Hòa","Lâm Đồng","Đắk Lắk","Hồ Chí Minh","Đồng Nai","Tây Ninh","Cần Thơ","Vĩnh Long","Đồng Tháp","Cà Mau","An Giang"];
+const AREA_API="https://provinces.open-api.vn/api/v2/";
+const norm=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase().replace(/[.,]/g," ").replace(/\s+/g," ").trim().replace(/^(thanh pho|tp|tinh|phuong|xa|quan|huyen|thi xa|thi tran|dac khu)\s+/,"");
+const areaOk=(x,f)=>(!f.province||norm(x.province)===norm(f.province))&&(!f.district||norm(x.district)===norm(f.district));
+const getJSON=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()};
+let provP=null;const wardC={};
+function loadProvs(){return provP||(provP=getJSON(AREA_API).then(a=>{if(!Array.isArray(a)||!a.length)throw 0;return a.map(p=>({code:p.code,name:p.name}))}).catch(()=>PROV34.map(n=>({code:null,name:n}))))}
+async function loadWards(c){if(wardC[c])return wardC[c];try{const p=await getJSON(AREA_API+"p/"+c+"?depth=2");const w=(p.wards||[]).map(x=>x.name).sort((a,b)=>a.localeCompare(b,"vi"));if(!w.length)return null;return wardC[c]=w}catch(_){return null}}
+function mkArea(host,opt){opt=opt||{};const h=$(host),all=!!opt.all;h.className="area-box";
+ h.innerHTML='<div class="f"><label>Tỉnh/Thành phố</label><select class="ap"></select></div><div class="f"><label>Quận/Huyện/Phường/Xã</label><select class="ad"></select><input class="di hidden" maxlength="60" placeholder="Nhập quận/huyện/phường/xã"></div><div class="ab"><button type="button" class="btn ag">Xác định khu vực bằng GPS</button><span class="as"></span></div>';
+ const sp=h.querySelector(".ap"),sd=h.querySelector(".ad"),di=h.querySelector(".di"),sb=h.querySelector(".ag"),st=h.querySelector(".as");
+ const T1=all?"Tất cả tỉnh/thành":"Chọn tỉnh/thành phố",T2=all?"Tất cả khu vực":"Chọn quận/huyện/phường/xã";
+ let gps="",seq=0;
+ const head=(sel,t)=>{sel.textContent="";const o=document.createElement("option");o.value="";o.textContent=t;sel.appendChild(o)};
+ const add=(sel,v)=>{const o=document.createElement("option");o.value=v;o.textContent=v;sel.appendChild(o);return o};
+ const find=(sel,v)=>{const n=norm(v);return n?[...sel.options].find(o=>o.value&&norm(o.value)===n)||null:null};
+ const txt=()=>sd.classList.contains("hidden");
+ const cur=()=>({province:sp.value,district:txt()?di.value.trim():sd.value});
+ head(sp,T1);head(sd,T2);
+ const ready=loadProvs().then(l=>l.forEach(p=>{add(sp,p.name).dataset.code=p.code||""}));
+ async function loadD(){const my=++seq;head(sd,T2);di.value="";const o=sp.selectedOptions[0],c=o&&o.dataset.code;
+  if(!sp.value||!c){sd.classList.toggle("hidden",!!sp.value);di.classList.toggle("hidden",!sp.value);return}
+  const w=await loadWards(c);if(my!==seq)return;
+  if(w){sd.classList.remove("hidden");di.classList.add("hidden");w.forEach(n=>add(sd,n))}else{sd.classList.add("hidden");di.classList.remove("hidden")}}
+ const fire=()=>{if(opt.onchange)opt.onchange()};
+ const manual=()=>{gps="";if(opt.clearPos)lastPos=null;st.textContent=""};
+ sp.onchange=async()=>{manual();await loadD();fire()};
+ sd.onchange=()=>{manual();fire()};di.onchange=()=>{manual();fire()};
+ const api={
+  get(){const c=cur();return{province:c.province,district:c.district,areaText:[c.district,c.province].filter(Boolean).join(", ")||gps}},
+  async set(a){await ready;a=a||{};const c=cur();if(norm(c.province)===norm(a.province)&&norm(c.district)===norm(a.district)&&(c.province||!a.areaText))return;
+   gps=!a.province&&a.areaText?a.areaText:"";let o=find(sp,a.province);if(!o&&a.province)o=add(sp,a.province);sp.value=o?o.value:"";await loadD();
+   if(a.district){if(txt())di.value=a.district;else{let d=find(sd,a.district);if(!d)d=add(sd,a.district);sd.value=d.value}}},
+  async fromPos(pos){st.textContent="Đang xác định khu vực…";
+   try{const r=await getJSON("https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&accept-language=vi&zoom=16&lat="+pos.lat+"&lon="+pos.lng),a=r.address||{};await ready;
+    gps=(r.display_name||"").split(", ").slice(0,4).join(", ");
+    const pc=[a.state,a.city,a.province,a.region,a.state_district].map(x=>find(sp,x)).find(Boolean);
+    if(pc){sp.value=pc.value;await loadD();
+     const dc=[a.suburb,a.quarter,a.village,a.town,a.neighbourhood,a.city_district,a.district,a.county,a.municipality,a.hamlet];
+     if(txt()){const t=dc.find(Boolean);if(t)di.value=t}else{const m=dc.map(x=>find(sd,x)).find(Boolean);if(m)sd.value=m.value}
+     st.textContent="Khu vực: "+(api.get().areaText||"")}
+    else st.textContent="Đã lấy tọa độ nhưng chưa khớp được tỉnh/thành"+(gps?" ("+gps+")":"")+". Hãy chọn thủ công."}
+   catch(_){st.textContent="Không tra được tên khu vực. Hãy chọn thủ công."}
+   fire()}};
+ sb.onclick=async()=>{st.textContent="Đang lấy vị trí…";let pos;try{pos=await getPos()}catch(e){st.textContent=gpsErr(e);return}if(!opt.noPos)lastPos=pos;await api.fromPos(pos)};
+ return api}
+
+function go(id){document.querySelectorAll(".pg").forEach(p=>p.classList.toggle("on",p.id===id));document.querySelectorAll(".nb").forEach(b=>b.classList.toggle("on",b.dataset.p===id));if(id!=="scan")Scan.stop();if(id==="shop")shopSync();scrollTo(0,0)}
 document.querySelectorAll(".nb").forEach(b=>b.onclick=()=>{if(location.hash)history.replaceState(null,"",location.pathname+location.search);$("nav").classList.remove("hidden");go(b.dataset.p)});
 
 /* ---- hồ sơ y tế: đồng bộ qua db dùng chung ---- */
 const F=["name","blood","age","contact","cond","aller"];
-function fill(d){F.forEach(k=>{if(document.activeElement.id!==k)$(k).value=d[k]||""});$("consent").checked=true}
+function fill(d){F.forEach(k=>{if(document.activeElement.id!==k)$(k).value=d[k]||""});if(!$("area-p").contains(document.activeElement))AP.set(d);$("consent").checked=true}
 function showQR(){const t=myToken;$("qrNone").classList.toggle("hidden",!!t);$("qrOk").classList.toggle("hidden",!t);if(!t)return;
  const b=$("base").value.trim()||location.href.split("#")[0],link=b.split("#")[0]+"#p-"+t;$("qrLink").textContent=link;
  const box=$("qrBox");box.textContent="";if(typeof QRCode==="undefined"){box.textContent="Không tải được thư viện QR.";return}
  new QRCode(box,{text:link,width:240,height:240,colorDark:"#000",colorLight:"#fff",correctLevel:QRCode.CorrectLevel.M})}
 $("base").value=location.href.split("#")[0];$("base").onchange=showQR;
 let unsubP=null;
-function watchProfile(t){if(unsubP)unsubP();unsubP=null;myToken=t;showQR();if(!t)return;
+function watchProfile(t){if(unsubP)unsubP();unsubP=null;myToken=t;showQR();shopSync();if(!t)return;
  unsubP=db.doc("profiles/"+t).onSnapshot(s=>{if(s.exists)fill(s.data())},()=>{})}
-$("pf").onsubmit=async e=>{e.preventDefault();if(!db)return note($("pmsg"),"Cần đăng nhập claude.ai để lưu và đồng bộ.","e");
+$("pf").onsubmit=async e=>{e.preventDefault();if(!db)return note($("pmsg"),"Chưa kết nối được máy chủ đồng bộ.","e");
  if(!$("consent").checked)return note($("pmsg"),"Cần đồng ý chia sẻ thông tin công khai.","e");
- const d={ownerId:uid,updatedAt:Date.now()};F.forEach(k=>d[k]=$(k).value.trim());
+ const d={ownerId:uid,updatedAt:Date.now()};F.forEach(k=>d[k]=$(k).value.trim());Object.assign(d,AP.get());
  if(d.contact&&!/^[0-9+\s().-]{6,20}$/.test(d.contact))return note($("pmsg"),"Số điện thoại không hợp lệ.","e");
  $("save").disabled=true;
  try{const t=myToken||tok();await db.doc("profiles/"+t).set(d);if(!myToken){await db.doc("data/users/"+uid+"/me").set({token:t});watchProfile(t)}
@@ -155,16 +237,16 @@ $("rot").onclick=async()=>{if(!confirm("QR cũ sẽ ngừng hoạt động ngay.
  const old=myToken,s=await db.doc("profiles/"+old).get(),t=tok();await db.doc("profiles/"+t).set({...s.data(),updatedAt:Date.now()});
  await db.doc("data/users/"+uid+"/me").set({token:t});await db.doc("profiles/"+old).delete();watchProfile(t)};
 $("rev").onclick=async()=>{if(!confirm("Xóa hồ sơ công khai và thu hồi QR?"))return;
- await db.doc("profiles/"+myToken).delete();await db.doc("data/users/"+uid+"/me").delete();watchProfile(null);F.forEach(k=>$(k).value="")};
+ await db.doc("profiles/"+myToken).delete();await db.doc("data/users/"+uid+"/me").delete();watchProfile(null);F.forEach(k=>$(k).value="");AP.set({})};
 
 /* ---- trang xem khi quét QR (cập nhật thời gian thực) ---- */
 let unsubV=null;
 function openView(t){$("nav").classList.add("hidden");go("view");if(unsubV)unsubV();
- if(!db){$("vstate").textContent="Cần đăng nhập claude.ai để xem hồ sơ. Nếu nguy hiểm, hãy gọi 115.";return}
+ if(!db){$("vstate").textContent="Chưa kết nối được máy chủ. Nếu nguy hiểm, hãy gọi 115.";return}
  unsubV=db.doc("profiles/"+t).onSnapshot(s=>{
   if(!s.exists){$("vdata").classList.add("hidden");$("vstate").classList.remove("hidden");$("vstate").textContent="Mã QR không tồn tại hoặc đã bị thu hồi.";return}
   const d=s.data();$("vstate").classList.add("hidden");$("vdata").classList.remove("hidden");
-  [d.name,d.blood,d.age,d.cond,d.aller,d.contact].forEach((v,i)=>$("v"+(i+1)).textContent=v||"Không có");
+  [d.name,d.blood,d.age,d.cond,d.aller,d.contact].forEach((v,i)=>$("v"+(i+1)).textContent=v||"Không có");$("v7").textContent=d.areaText||[d.district,d.province].filter(Boolean).join(", ")||"Không có";
   const n=(d.contact||"").replace(/[^\d+]/g,"");$("vcall").classList.toggle("hidden",!n);if(n)$("vcall").href="tel:"+n},
   e=>{$("vstate").textContent="Không đọc được dữ liệu ("+(e.code||"lỗi")+"). Hãy gọi 115 nếu nguy hiểm."})}
 $("vback").onclick=()=>{history.replaceState(null,"",location.pathname+location.search);$("nav").classList.remove("hidden");go("profile")};
@@ -196,33 +278,36 @@ $("img").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(
  if(!r||!opened(r.data))note($("smsg"),"Không đọc được mã MEDILINK trong ảnh.","e");URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
 
 /* ---- tình nguyện viên ---- */
-$("vf").onsubmit=async e=>{e.preventDefault();if(!db)return note($("vmsg"),"Cần đăng nhập claude.ai.","e");
- const d={name:$("vn").value.trim(),role:$("vr").value,spec:$("vs").value.trim(),status:$("vst").value,verified:myVol?.verified||false,updatedAt:Date.now()};
+$("vf").onsubmit=async e=>{e.preventDefault();if(!db)return note($("vmsg"),"Chưa kết nối được máy chủ.","e");
+ const ar=AV.get(),d={name:$("vn").value.trim(),role:$("vr").value,spec:$("vs").value.trim(),status:$("vst").value,verified:myVol?.verified||false,updatedAt:Date.now(),province:ar.province,district:ar.district,areaText:ar.areaText};
  if(lastPos){d.lat=lastPos.lat;d.lng=lastPos.lng}else if(myVol?.lat!=null){d.lat=myVol.lat;d.lng=myVol.lng}
  try{await db.doc("volunteers/"+uid).set(d);note($("vmsg"),"Đã lưu. Mọi thiết bị thấy trạng thái mới ngay. Bạn ở trạng thái chưa xác minh cho đến khi chủ trang xác nhận.")}catch(x){note($("vmsg"),x.message||x.code,"e")}};
-$("vloc").onclick=async()=>{try{lastPos=await getPos();note($("vmsg"),"Đã lấy vị trí. Bấm Lưu để chia sẻ.")}catch(_){note($("vmsg"),"Không lấy được vị trí. Hãy cho phép quyền vị trí.","e")}};
+$("vloc").onclick=async()=>{try{lastPos=await getPos()}catch(e){return note($("vmsg"),gpsErr(e),"e")}
+ note($("vmsg"),"Đã lấy vị trí. Đang xác định khu vực…");await AV.fromPos(lastPos);note($("vmsg"),"Đã lấy vị trí và khu vực. Bấm Lưu để chia sẻ.")};
 function renderVols(){const l=$("vlist");l.textContent="";const R=+$("rad").value;
  const me=lastPos||(myVol&&myVol.lat!=null?{lat:myVol.lat,lng:myVol.lng}:null);
- const rows=vols.filter(v=>v.status!=="off"&&(!R||!me||v.lat==null||dist(me,v)<=R));
+ const fa=FV.get(),rows=vols.filter(v=>v.status!=="off"&&areaOk(v,fa)&&(!R||!me||v.lat==null||dist(me,v)<=R));
  if(!rows.length)l.appendChild(E("p","Chưa có tình nguyện viên phù hợp."));
- rows.forEach(v=>{const d=E("div",null,"item");d.appendChild(E("strong",v.name));d.appendChild(E("p",v.role+(v.spec?" · "+v.spec:"")+" · "+STAT[v.status]+(me&&v.lat!=null?" · cách "+Math.round(dist(me,v))+" m":"")));
+ rows.forEach(v=>{const d=E("div",null,"item");d.appendChild(E("strong",v.name));d.appendChild(E("p",v.role+(v.spec?" · "+v.spec:"")+" · "+STAT[v.status]+(v.areaText?" · "+v.areaText:"")+(me&&v.lat!=null?" · cách "+Math.round(dist(me,v))+" m":"")));
   d.appendChild(E("span",v.verified?"Đã xác minh":"Chưa xác minh","tag "+(v.verified?"GREEN":"YELLOW")));l.appendChild(d)})}
 $("rad").onchange=renderVols;
 
 /* ---- cấp cứu ---- */
 document.querySelectorAll("#lv button").forEach(b=>b.onclick=()=>{lvl=b.dataset.l;document.querySelectorAll("#lv button").forEach(x=>x.classList.toggle("on",x===b))});
-$("eloc").onclick=async()=>{try{lastPos=await getPos();note($("emsg"),"Đã lấy vị trí hiện tại.")}catch(_){note($("emsg"),"Không lấy được vị trí. Hãy nhập địa chỉ.","e")}};
-$("esend").onclick=async()=>{if(!db)return note($("emsg"),"Cần đăng nhập claude.ai.","e");
+$("eloc").onclick=async()=>{try{lastPos=await getPos()}catch(e){return note($("emsg"),gpsErr(e)+" Bạn có thể chọn khu vực hoặc nhập địa chỉ.","e")}
+ note($("emsg"),"Đã lấy vị trí. Đang xác định khu vực…");await AE.fromPos(lastPos);note($("emsg"),"Đã lấy vị trí hiện tại và khu vực.")};
+$("esend").onclick=async()=>{if(!db)return note($("emsg"),"Chưa kết nối được máy chủ.","e");
  if(!lvl)return note($("emsg"),"Chọn mức độ trước.","e");const desc=$("edesc").value.trim(),place=$("eplace").value.trim();
- if(!desc||(!place&&!lastPos))return note($("emsg"),"Nhập mô tả và vị trí (hoặc lấy vị trí hiện tại).","e");
- const d={level:lvl,desc,place,createdAt:Date.now(),status:"open",creator:uid,responders:{}};if(lastPos){d.lat=lastPos.lat;d.lng=lastPos.lng}
+ const ar=AE.get();if(!desc||(!place&&!lastPos&&!ar.province))return note($("emsg"),"Nhập mô tả và vị trí (chọn khu vực, nhập địa chỉ hoặc lấy vị trí hiện tại).","e");
+ const d={level:lvl,desc,place,createdAt:Date.now(),status:"open",creator:uid,responders:{},province:ar.province,district:ar.district,areaText:ar.areaText};if(lastPos){d.lat=lastPos.lat;d.lng=lastPos.lng}
  try{await db.doc("requests/"+tok()).set(d);note($("emsg"),"Đã gửi tới tình nguyện viên đang mở trang. Hãy gọi 115 nếu nguy hiểm.");$("edesc").value=""}catch(x){note($("emsg"),x.message||x.code,"e")}};
 async function setResp(id,r,state){const ref=db.doc("requests/"+id),s=await ref.get();await ref.update({responders:{...(s.data().responders||{}),[uid]:state},status:state==="there"?"onsite":"active"})}
-function renderReq(snap){const l=$("elist");l.textContent="";if(snap.empty){l.appendChild(E("div","Chưa có yêu cầu nào.","card"));return}
- snap.docs.forEach(s=>{const r=s.data(),id=s.id,c=E("div",null,"card");
+let lastReqSnap=null;
+function renderReq(snap){lastReqSnap=snap;const l=$("elist");l.textContent="";const fa=FE.get(),docs=snap.docs.filter(s=>areaOk(s.data(),fa));if(!docs.length){l.appendChild(E("div",snap.empty?"Chưa có yêu cầu nào.":"Không có yêu cầu nào trong khu vực này.","card"));return}
+ docs.forEach(s=>{const r=s.data(),id=s.id,c=E("div",null,"card");
   const rs=Object.values(r.responders||{}),avail=vols.filter(v=>v.status==="ready").length,tg=r.level==="RED"?Math.max(avail,1):TARGET[r.level][1];
   c.appendChild(E("span",LNAME[r.level],"tag "+r.level));c.appendChild(E("h3","  "+r.desc));
-  c.appendChild(E("p","Vị trí: "+(r.place||(r.lat!=null?r.lat.toFixed(5)+", "+r.lng.toFixed(5):"—"))+" · "+new Date(r.createdAt).toLocaleString("vi-VN")));
+  c.appendChild(E("p","Vị trí: "+(r.place||(r.lat!=null?r.lat.toFixed(5)+", "+r.lng.toFixed(5):"—"))+(r.areaText?" · Khu vực: "+r.areaText:"")+(lastPos&&r.lat!=null?" · cách bạn "+Math.round(dist(lastPos,r))+" m":"")+" · "+new Date(r.createdAt).toLocaleString("vi-VN")));
   c.appendChild(E("p","Đã nhận "+rs.length+"/"+tg+" · đang di chuyển "+rs.filter(x=>x==="going").length+" · có mặt "+rs.filter(x=>x==="there").length+" · trạng thái: "+({open:"Chờ người nhận",active:"Đang xử lý",onsite:"Đã có người tại chỗ",done:"Hoàn tất"})[r.status]));
   if(r.status!=="done"){
    if(!myVol)c.appendChild(E("p","Đăng ký tình nguyện viên để nhận nhiệm vụ."));
@@ -236,15 +321,68 @@ function renderAdmin(){const l=$("alist");l.textContent="";if(!isOwner){l.append
  vols.forEach(v=>{const d=E("div",null,"item");d.appendChild(E("strong",v.name+" ("+v.role+")"));
   const b=E("button",v.verified?"Bỏ xác minh":"Xác minh","btn");b.onclick=()=>db.doc("volunteers/"+v.id).update({verified:!v.verified});d.appendChild(b);l.appendChild(d)})}
 
+/* ---- cửa hàng: đơn hàng đồng bộ lên Firestore (collection orders) ---- */
+const PRICE=35000,vnd=n=>(n||0).toLocaleString("vi-VN")+"đ";
+const ORDT={new:"Đăng ký gói mới",reissue:"Cấp lại huy hiệu (mất/hỏng)"},ORDS={pending:"Chờ xác nhận",confirmed:"Đã xác nhận",shipping:"Đang giao",done:"Đã giao",cancelled:"Đã hủy"},ORDC={pending:"YELLOW",confirmed:"GREEN",shipping:"GREEN",done:"GREEN",cancelled:"RED"};
+let ordType="new",shopInit=false;
+function shopTotal(){const q=ordType==="reissue"?1:Math.max(0,Math.floor(+$("oqty").value)||0);$("oqty").disabled=ordType==="reissue";if(ordType==="reissue")$("oqty").value=1;
+ $("otot").textContent=ordType==="reissue"?"0đ (bảo hành, cấp lại miễn phí)":vnd(PRICE*q)+" ("+q+" × "+vnd(PRICE)+")"}
+function shopSync(){$("otok").textContent=myToken?("Mã hồ sơ: "+myToken+(uid?"\nUID: "+uid:"")):"Chưa có mã hồ sơ. Hãy lưu hồ sơ y tế ở tab Hồ sơ y tế trước khi đặt hàng.";$("otok").style.whiteSpace="pre-wrap";
+ if(!shopInit){shopInit=true;if(!$("oname").value)$("oname").value=$("name").value;const a=AP.get();if(a.province)AO.set(a)}shopTotal()}
+document.querySelectorAll("#ot button").forEach(b=>b.onclick=()=>{ordType=b.dataset.t;document.querySelectorAll("#ot button").forEach(x=>x.classList.toggle("on",x===b));shopTotal();$("osend").textContent=ordType==="reissue"?"Gửi yêu cầu cấp lại":"Gửi đơn hàng"});
+$("oqty").oninput=shopTotal;
+$("of").onsubmit=async e=>{e.preventDefault();const m=$("omsg");
+ if(!db)return note(m,"Chưa kết nối được máy chủ.","e");
+ if(!myToken)return note(m,"Bạn cần lưu hồ sơ y tế để có mã QR trước khi đặt hàng.","e");
+ const name=$("oname").value.trim(),phone=$("ophone").value.replace(/[\s.()-]/g,""),street=$("ostreet").value.trim(),ar=AO.get(),qty=ordType==="reissue"?1:Math.floor(+$("oqty").value),ghi=$("onote").value.trim();
+ if(!name||!street||!ar.province||!ar.district)return note(m,"Vui lòng nhập đầy đủ họ tên, số nhà/đường, tỉnh/thành phố và quận/huyện/phường/xã.","e");
+ if(!/^(\+84|84|0)\d{8,10}$/.test(phone))return note(m,"Số điện thoại không hợp lệ.","e");
+ if(!(qty>=1&&qty<=10))return note(m,"Số lượng phải từ 1 đến 10.","e");
+ const now=Date.now(),o={type:ordType,qty,unitPrice:PRICE,total:ordType==="reissue"?0:PRICE*qty,name,phone,street,province:ar.province,district:ar.district,address:[street,ar.district,ar.province].join(", "),note:ghi,profileToken:myToken,uid,status:"pending",createdAt:now,updatedAt:now};
+ $("osend").disabled=true;
+ try{await db.doc("orders/"+tok()).set(o);note(m,"Đã gửi. Đơn của bạn đang ở trạng thái Chờ xác nhận, chúng tôi sẽ liên hệ qua số điện thoại bạn đã nhập.");$("onote").value=""}
+ catch(x){note(m,"Không gửi được đơn: "+(x.message||x.code),"e")}
+ $("osend").disabled=false};
+function renderMyOrders(snap){const l=$("omy");l.textContent="";const docs=snap.docs.slice().sort((a,b)=>(b.data().createdAt||0)-(a.data().createdAt||0));
+ if(!docs.length){l.appendChild(E("p","Bạn chưa có đơn hàng nào."));return}
+ docs.forEach(s=>{const o=s.data(),d=E("div",null,"item");d.appendChild(E("strong",(ORDT[o.type]||o.type)+" · SL "+o.qty+"  "));d.appendChild(E("span",ORDS[o.status]||o.status,"tag "+(ORDC[o.status]||"YELLOW")));
+  d.appendChild(E("p","Thành tiền: "+vnd(o.total)+" · Đặt lúc "+new Date(o.createdAt).toLocaleString("vi-VN")));d.appendChild(E("p","Giao tới: "+o.name+", "+o.address));if(o.note)d.appendChild(E("p","Ghi chú: "+o.note));l.appendChild(d)})}
+let lastOrdSnap=null;
+function renderOrdersAdmin(snap){if(snap)lastOrdSnap=snap;const l=$("olist");l.textContent="";if(!isOwner){l.appendChild(E("p","Chỉ chủ trang xem được danh sách đơn hàng."));return}
+ const f=$("ofil").value,docs=(lastOrdSnap?lastOrdSnap.docs:[]).filter(s=>!f||s.data().status===f);
+ if(!docs.length){l.appendChild(E("p","Chưa có đơn hàng nào."));return}
+ docs.forEach(s=>{const o=s.data(),id=s.id,d=E("div",null,"item");d.appendChild(E("strong",(ORDT[o.type]||o.type)+" · "+o.name+" · SL "+o.qty));
+  const p=E("p","SĐT: ");const a=E("a",o.phone);a.href="tel:"+String(o.phone).replace(/[^\d+]/g,"");p.appendChild(a);d.appendChild(p);
+  d.appendChild(E("p","Địa chỉ: "+o.address));if(o.note)d.appendChild(E("p","Ghi chú: "+o.note));
+  d.appendChild(E("p","Thành tiền: "+vnd(o.total)+" · "+new Date(o.createdAt).toLocaleString("vi-VN")));
+  d.appendChild(E("div","Mã hồ sơ in QR: "+o.profileToken+"\nUID: "+o.uid,"code"));d.lastChild.style.whiteSpace="pre-wrap";
+  const sel=E("select");Object.keys(ORDS).forEach(k=>{const op=E("option",ORDS[k]);op.value=k;sel.appendChild(op)});sel.value=o.status;sel.style.margin="8px 0";
+  sel.onchange=async()=>{try{await db.doc("orders/"+id).update({status:sel.value,updatedAt:Date.now()})}catch(x){alert("Không cập nhật được: "+(x.message||x.code))}};
+  d.appendChild(sel);l.appendChild(d)})}
+$("ofil").onchange=()=>renderOrdersAdmin();
+
+/* ---- khu vực: tạo các ô chọn ---- */
+const AP=mkArea("area-p",{noPos:true}),AO=mkArea("area-o",{noPos:true}),AV=mkArea("area-v"),AE=mkArea("area-e",{clearPos:true});
+const FE=mkArea("area-fe",{all:true,onchange:()=>{if(lastReqSnap)renderReq(lastReqSnap)}}),FV=mkArea("area-fv",{all:true,onchange:renderVols});
+
 /* ---- khởi động ---- */
 (async function(){
- try{db=await claude.use("db");user=await claude.use("user")}catch(_){}
- if(!db||!user){$("sync").textContent="Chưa đồng bộ (cần đăng nhập claude.ai)";route();return}
- uid=await user.id();isOwner=(await user.isOwner())||false;$("sync").textContent="Đã kết nối, đồng bộ trực tiếp";
+ try{
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const cred=await firebase.auth().signInAnonymously();
+  uid=cred.user.uid;db=firebase.firestore();
+  try{isOwner=(await db.doc("admins/"+uid).get()).exists}catch(_){isOwner=false}
+ }catch(_){db=null}
+ if(!db){$("sync").textContent="Chưa đồng bộ (không kết nối được Firebase)";route();return}
+ $("sync").textContent="Đã kết nối, đồng bộ trực tiếp";
  db.doc("data/users/"+uid+"/me").onSnapshot(s=>{const t=s.exists?s.data().token:null;if(t!==myToken)watchProfile(t)},()=>{});
  db.collection("volunteers").onSnapshot(s=>{vols=s.docs.map(d=>({id:d.id,...d.data()}));myVol=vols.find(v=>v.id===uid)||null;
   if(myVol&&document.activeElement.tagName!=="INPUT"){$("vn").value=myVol.name;$("vr").value=myVol.role;$("vs").value=myVol.spec||"";$("vst").value=myVol.status}
+  if(myVol&&!avSet){avSet=true;AV.set(myVol)}
   renderVols();renderAdmin()},()=>{});
- db.collection("requests").orderBy("createdAt","desc").limit(30).onSnapshot(renderReq,()=>{});
+ db.collection("requests").orderBy("createdAt","desc").limit(100).onSnapshot(renderReq,()=>{});
+ db.collection("orders").where("uid","==",uid).onSnapshot(renderMyOrders,()=>{});
+ if(isOwner)db.collection("orders").orderBy("createdAt","desc").limit(200).onSnapshot(renderOrdersAdmin,()=>{});
+ renderOrdersAdmin();shopTotal();
  route()})();
 </script></body></html>
